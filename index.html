@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xiangqi Coach v1.0.0 | Luyện Cờ Tướng &amp; Cờ Úp trên Chrome</title>
+  <meta name="description" content="Xem lại ván Cờ Tướng và Cờ Úp trong bảng bên Chrome, phân tích với Pikafish WASM, luyện khai cuộc và 24 thế cờ tàn. Tải Xiangqi Coach v1.0.0.">
+  <link rel="icon" href="./assets/icon128.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" width="38" height="38" alt="">Xiangqi Coach</a>
+      <nav class="site-nav" aria-label="Chính">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#giao-dien">Giao diện</a>
+        <a href="#phien-ban">Phiên bản</a>
+        <a href="#cai-dat">Cài đặt</a>
+        <a href="./privacy.html">Riêng tư</a>
+      </nav>
+      <a class="button" href="https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.0.0/ex-cotuong-ziga-v1.0.0.zip">Tải Full v1.0.0</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <small>Phiên bản v1.0.0 · Chrome Manifest V3 Side Panel</small>
+        <h1>Huấn luyện viên <em>Cờ Tướng &amp; Cờ Úp</em> ngay trong bảng bên Chrome</h1>
+        <p>Xem lại từng nước đi, phân tích bằng Pikafish WASM ngay trên máy, luyện khai cuộc, 24 thế cờ tàn và hỏi AI Coach bằng khóa API riêng (BYOK).</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.0.0/ex-cotuong-ziga-v1.0.0.zip">↓ Tải bản Full v1.0.0 (.zip)</a>
+          <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases/latest">Xem trên GitHub Releases ↗</a>
+        </div>
+        <ul class="platforms" aria-label="Nền tảng hỗ trợ">
+          <li>Ziga (Cờ Tướng &amp; Cờ Úp)</li>
+          <li>Xiangqi.com</li>
+          <li>PlayOK</li>
+          <li>CoTuong.com</li>
+          <li>PyChess</li>
+        </ul>
+      </div>
+      <div class="board" aria-hidden="true">
+        <span>將</span><span>馬</span><span>帥</span><span>炮</span>
+      </div>
+    </section>
+    <section id="tinh-nang">
+      <small>01 / Tính năng</small>
+      <h2>Từ ván đấu đến bài tập</h2>
+      <div class="grid features">
+        <article>
+          <h3>Ván đấu &amp; Pikafish WASM</h3>
+          <p>Tải trọng số NNUE (~25 MB) bằng một lần nhấp để chạy Pikafish cục bộ trong Chrome. Xem thanh đánh giá dọc (Eval Bar), biến chính (PV) và mũi tên MultiPV (2–3 phương án) ở mức Nhanh 8 / Chuẩn 12 / Sâu 16.</p>
+        </article>
+        <article>
+          <h3>Luyện tập Khai cuộc &amp; Tàn cuộc</h3>
+          <p>Khám phá thư viện khai cuộc tương tác theo thống kê thắng, thua, hòa của chính bạn và đánh trực tiếp với Pikafish trong 24 thế cờ tàn thực chiến.</p>
+        </article>
+        <article>
+          <h3>Hồ sơ &amp; Bài tập Blunder</h3>
+          <p>Thống kê lối chơi tách riêng cho Cờ Tướng và Cờ Úp. Xiangqi Coach tự động gom các nước đi sai nghiêm trọng thành bài tập giải lại, hỗ trợ xuất/nhập JSON và PGN/CCF.</p>
+        </article>
+        <article>
+          <h3>AI Coach (BYOK) &amp; Dữ liệu cục bộ</h3>
+          <p>Pikafish WASM chạy ngay trên máy bạn. Tiện ích không dùng telemetry, analytics hay máy chủ của nhà phát triển. Chỉ khi bạn bấm Kiểm tra kết nối hoặc dùng AI Coach, tiện ích mới gửi khóa API và nội dung yêu cầu qua HTTPS tới Gemini, OpenAI hoặc proxy bạn chọn. Nếu bật Local Pikafish UCI WebSocket, bạn cũng cho phép gửi thế cờ dạng FEN đến địa chỉ đã cấu hình.</p>
+        </article>
+      </div>
+    </section>
+    <section id="giao-dien">
+      <small>02 / Giao diện</small>
+      <h2>Bên trong Xiangqi Coach</h2>
+      <div class="grid gallery">
+        <a href="./assets/screenshots/01-game-review-multipv.png" aria-haspopup="dialog">
+          <img loading="lazy" width="1280" height="800" src="./assets/screenshots/01-game-review-multipv.png" alt="">
+          <span>Xem lại ván đấu, Eval Bar &amp; gợi ý đa phương án MultiPV</span>
+        </a>
+        <a href="./assets/screenshots/02-opening-explorer.png" aria-haspopup="dialog">
+          <img loading="lazy" width="1280" height="800" src="./assets/screenshots/02-opening-explorer.png" alt="">
+          <span>Thư viện Khai cuộc tương tác &amp; Luyện 24 thế Tàn cuộc</span>
+        </a>
+        <a href="./assets/screenshots/03-playstyle-profile.png" aria-haspopup="dialog">
+          <img loading="lazy" width="1280" height="800" src="./assets/screenshots/03-playstyle-profile.png" alt="">
+          <span>Hồ sơ lối chơi &amp; Bài tập Blunder</span>
+        </a>
+        <a href="./assets/screenshots/04-settings-pikafish-byok.png" aria-haspopup="dialog">
+          <img loading="lazy" width="1280" height="800" src="./assets/screenshots/04-settings-pikafish-byok.png" alt="">
+          <span>Cài đặt Pikafish WASM &amp; khóa API BYOK</span>
+        </a>
+      </div>
+    </section>
+    <section id="phien-ban">
+      <small>03 / Phiên bản</small>
+      <h2>Chọn phiên bản</h2>
+      <div class="grid">
+        <article>
+          <small>Chrome Web Store — sắp phát hành</small>
+          <h3>Bản Fair-Play</h3>
+          <p>Phù hợp nếu bạn chỉ cần xem lại ván và luyện cờ. Gồm Luyện tập (Training) và Online Fair-Play. Khi có ván trực tuyến đang diễn ra, Online Fair-Play khóa gợi ý trên mọi thẻ.</p>
+        </article>
+        <article class="full">
+          <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.0.0/ex-cotuong-ziga-v1.0.0.zip">GitHub Releases ZIP — tải ngay ↓</a>
+          <h3>Bản Full</h3>
+          <p>Đầy đủ mọi tính năng của bản Fair-Play, bổ sung chế độ Unfair-Play tùy chọn. Bạn tự bật/tắt chế độ này. Khi bật, cảnh báo đỏ luôn hiển thị.</p>
+        </article>
+      </div>
+      <p><strong>Cả hai bản đều KHÔNG tự động đi quân.</strong></p>
+    </section>
+    <section id="cai-dat">
+      <small>04 / Cài đặt</small>
+      <h2>Cài bản Full trên Chrome</h2>
+      <ol>
+        <li>Tải <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.0.0/ex-cotuong-ziga-v1.0.0.zip">ex-cotuong-ziga-v1.0.0.zip</a> từ nút tải ở trên và giải nén vào thư mục cố định.</li>
+        <li>Mở <code>chrome://extensions</code> trên Chrome và bật <strong>Chế độ dành cho nhà phát triển</strong> (Developer mode).</li>
+        <li>Chọn <strong>Tải tiện ích đã giải nén</strong> (Load unpacked) và trỏ vào thư mục vừa giải nén chứa <code>manifest.json</code>.</li>
+        <li>Tải lại trang chơi cờ, bấm biểu tượng Xiangqi Coach để mở bảng bên và tải trọng số NNUE của Pikafish trong một lần nhấp.</li>
+      </ol>
+    </section>
+    <section>
+      <small>05 / Quyền riêng tư</small>
+      <h2>Dữ liệu nào được gửi đi?</h2>
+      <p>Pikafish WASM chạy cục bộ trên máy bạn. Tiện ích không dùng telemetry, analytics hay máy chủ của nhà phát triển. Dữ liệu ván đấu lưu trong IndexedDB. Khóa API riêng (BYOK) được lưu tách biệt trong <code>chrome.storage.local</code> với quyền truy cập giới hạn ở <code>TRUSTED_CONTEXTS</code>.</p>
+      <p>Tiện ích chỉ gửi khóa API và nội dung yêu cầu qua HTTPS tới Gemini, OpenAI hoặc proxy bạn chọn khi bạn bấm <strong>Kiểm tra kết nối</strong> hoặc dùng <strong>AI Coach</strong>. Yêu cầu kiểm tra không chứa dữ liệu ván cờ. Khi bạn dùng AI Coach, yêu cầu có thể gồm câu hỏi, thế cờ và lịch sử nước đi.</p>
+      <p>Chỉ khi bạn bật <strong>Local Pikafish UCI WebSocket</strong>, tiện ích mới gửi thế cờ dạng FEN tới địa chỉ WebSocket bạn đã cấu hình.</p>
+      <div class="actions">
+        <a href="./privacy.html">Chính sách quyền riêng tư</a>
+        <a href="https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md">Bản Markdown ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>Xiangqi Coach v1.0.0</strong>
+      <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases/latest">GitHub Releases</a>
+      <a href="./privacy.html">Quyền riêng tư (Web)</a>
+      <a href="https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md">Quyền riêng tư (Markdown)</a>
+    </div>
+  </footer>
+  <dialog aria-label="Ảnh giao diện">
+    <button type="button" aria-label="Đóng ảnh" autofocus>×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const dialog = document.querySelector('dialog');
+    const preview = dialog.querySelector('img');
+
+    document.querySelectorAll('.gallery a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        preview.src = link.href;
+        preview.alt = link.textContent.trim();
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', event => {
+      if (event.target !== preview) dialog.close();
+    });
+  </script>
+</body>
+</html>

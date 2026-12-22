@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chính sách quyền riêng tư của Xiangqi Coach</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="./assets/icon128.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" alt="" width="32" height="32" /><span>Xiangqi Coach</span></a>
+      <nav class="site-nav">
+        <a href="./index.html">Trang chủ</a>
+        <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases/latest">Tải bản Full</a>
+        <a href="https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md">Bản Markdown</a>
+      </nav>
+    </div>
+  </header>
+  <main class="policy-main">
+    <div class="container">
+      <article class="policy-card">
+        <h1>Chính sách quyền riêng tư của Xiangqi Coach</h1>
+        <p class="policy-meta">Cập nhật: 2026-12-22 · Phiên bản v1.0.0</p>
+        <p>Xiangqi Coach giúp bạn xem lại ván cờ và luyện những nước từng đi sai. Tiện ích không thu thập số liệu sử dụng hay chẩn đoán từ xa (telemetry), không dùng dịch vụ phân tích hành vi (analytics) và không có máy chủ riêng của nhà phát triển. Chúng tôi không bán dữ liệu hoặc dùng dữ liệu để quảng cáo.</p>
+        <h2>Dữ liệu lưu trong Chrome</h2>
+        <ul>
+          <li>Trên Ziga, Xiangqi.com, PlayOK, CoTuong.com và PyChess, tiện ích đọc thông tin bàn cờ, nước đi và trạng thái ván để ghi biên bản và xác định khi nào cần khóa gợi ý trên các thẻ.</li>
+          <li>Lịch sử ván đấu, kết quả phân tích và bài tập từ nước đi sai (Blunder) được lưu trong IndexedDB của tiện ích trên máy bạn. Biên bản có thể chứa cả địa chỉ trang web (URL) của ván đấu.</li>
+          <li>Bảng bên lưu khóa API Gemini hoặc OpenAI của bạn (BYOK) cùng tên nhà cung cấp và địa chỉ máy chủ bạn chọn trong mục riêng <code>llmApiKey</code> của <code>chrome.storage.local</code>. Chế độ <code>TRUSTED_CONTEXTS</code> chỉ cho phép các thành phần tin cậy của tiện ích truy cập. Trang web và mã chạy trên trang không đọc được khóa.</li>
+          <li>Tiện ích không đồng bộ khóa qua Chrome và không đưa khóa vào thông điệp cập nhật cài đặt (<code>PATCH_SETTINGS</code>, <code>SETTINGS_UPDATED</code>), bản sao lưu JSON hay biên bản PGN-CCF.</li>
+        </ul>
+        <h2>Khi nào tiện ích gửi dữ liệu và gửi cho ai?</h2>
+        <h3>Kiểm tra kết nối và dùng AI Coach</h3>
+        <p>Tiện ích gửi khóa API của bạn qua HTTPS để xác thực với Google Gemini (<code>generativelanguage.googleapis.com</code>), OpenAI (<code>api.openai.com</code>) hoặc máy chủ trung gian (proxy) do bạn chọn trong hai trường hợp sau.</p>
+        <ul>
+          <li>Khi bạn bấm <strong>Kiểm tra kết nối</strong> trong <strong>Cài đặt</strong>, tiện ích gửi khóa kèm một yêu cầu thử ngắn, không kèm dữ liệu ván cờ.</li>
+          <li>Khi bạn dùng <strong>AI Coach</strong>, tiện ích gửi khóa kèm nội dung yêu cầu. Tùy tính năng, nội dung có thể gồm câu hỏi bạn nhập, thế cờ dạng FEN, lịch sử nước đi, tóm tắt ván đấu, tóm tắt lối chơi của bạn và điểm Elo của đối thủ.</li>
+        </ul>
+        <p>Nhà cung cấp có thể lưu yêu cầu theo chính sách của họ. <strong>Chủ proxy có thể đọc và lưu cả khóa API lẫn nội dung yêu cầu.</strong> Chỉ dùng địa chỉ bạn tin cậy.</p>
+        <h3>Phân tích bằng Pikafish</h3>
+        <p>Pikafish WASM chạy trên máy bạn trong tài liệu ẩn của Chrome. Chỉ khi bạn bật <strong>Local Pikafish UCI WebSocket</strong>, tiện ích mới gửi thế cờ dạng FEN đến địa chỉ WebSocket UCI đã cấu hình để phân tích. Địa chỉ này có thể trỏ đến máy bạn (mặc định là <code>ws://127.0.0.1:8765</code>) hoặc máy chủ khác do bạn chọn.</p>
+        <h3>Tải trọng số NNUE</h3>
+        <p>Mặc định, tiện ích tải tệp trọng số NNUE cho Pikafish từ GitHub Releases của <code>Maicarons/pikafish-js</code> qua các máy chủ phân phối của GitHub. Chrome lưu bộ trọng số mặc định trong Cache Storage để dùng lại. Bạn có thể chọn một địa chỉ HTTPS khác. Máy chủ tải tệp nhận địa chỉ IP và đường dẫn tệp được yêu cầu. Tiện ích không gửi ván cờ hay khóa API khi tải tệp.</p>
+        <h2>Kiểm soát và xóa dữ liệu</h2>
+        <p>Bạn có thể dùng Pikafish mà không nhập khóa hay gửi yêu cầu AI. Để ngừng sử dụng một khóa, hãy xóa khóa đã lưu trong cài đặt và thu hồi khóa tại nhà cung cấp. Gỡ tiện ích khỏi Chrome để xóa dữ liệu cục bộ của tiện ích. Các tệp JSON và PGN-CCF bạn đã xuất vẫn nằm ở nơi bạn lưu. Hãy tự xóa chúng nếu không còn cần. Việc gỡ tiện ích không xóa yêu cầu đã gửi tới nhà cung cấp hoặc proxy.</p>
+        <section lang="en">
+        <h2>English summary</h2>
+        <p>Xiangqi Coach has no telemetry, analytics or developer backend. Game history, analyses and blunder puzzles are stored in local IndexedDB. Saved game records may include the match page URL.</p>
+        <p>Pikafish WASM runs on your device. The extension sends board positions in FEN format to the configured UCI WebSocket address only when you enable <strong>Local Pikafish UCI WebSocket</strong>. This address can point to your device (the default is <code>ws://127.0.0.1:8765</code>) or another server you choose. The extension downloads the default NNUE weights from GitHub Releases (<code>Maicarons/pikafish-js</code>) and caches them in Cache Storage. You can also choose a custom HTTPS URL. The download server receives your IP address and the requested path. The download includes no game data or API key.</p>
+        <p>The side panel saves your API key with the selected provider and base URL under <code>llmApiKey</code> in <code>chrome.storage.local</code>, separately from ordinary settings. Access is limited to <code>TRUSTED_CONTEXTS</code>. Settings patches and notifications, JSON backups and PGN-CCF exports exclude the key.</p>
+        <p>Clicking <strong>Kiểm tra kết nối</strong> in Settings sends the key with a minimal test request and no game data. AI Coach requests include the key and may include your custom question, a position in FEN, game move history, a game summary, your playstyle summary and your opponent’s Elo rating. Both actions use HTTPS to reach Gemini, OpenAI or your configured proxy. A proxy can read and retain the key and request. Uninstalling removes local extension data. Exported files and requests already sent to third parties are separate.</p>
+        </section>
+        <div class="policy-actions">
+          <a href="./index.html">← Quay lại trang giới thiệu</a>
+          <a href="https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md">Xem PRIVACY_POLICY.md trên GitHub</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Xiangqi Coach</span>
+      <a href="https://github.com/taict-dev/xiangqi-coach-releases/releases">Tất cả bản phát hành</a>
+    </div>
+  </footer>
+</body>
+</html>
