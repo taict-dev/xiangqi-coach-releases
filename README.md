@@ -8,10 +8,10 @@ Mã nguồn được lưu trong kho riêng tư.
 | Tài nguyên | Liên kết |
 | --- | --- |
 | Trang giới thiệu | [Xiangqi Coach](https://ziga.taict.dev/) |
-| Chính sách quyền riêng tư | [Markdown](https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md) |
+| Chính sách quyền riêng tư | [Markdown](https://github.com/taict-dev/zigavn_cotuong_coach/blob/main/PRIVACY_POLICY.md) |
 | Chính sách quyền riêng tư | [Bản web](https://ziga.taict.dev/privacy) |
-| Bản Full v1.1.0 | [Tải ZIP](https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.1.0/ex-cotuong-ziga-v1.1.0.zip) |
-| Tất cả bản phát hành | [GitHub Releases](https://github.com/taict-dev/xiangqi-coach-releases/releases) |
+| Bản Full v1.1.0 | [Tải ZIP](https://github.com/taict-dev/zigavn_cotuong_coach/releases/download/1.1.0/ex-cotuong-ziga-v1.1.0.zip) |
+| Tất cả bản phát hành | [GitHub Releases](https://github.com/taict-dev/zigavn_cotuong_coach/releases) |
 
 ## Cài thủ công bản Full trên Chrome
 
