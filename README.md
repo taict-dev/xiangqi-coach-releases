@@ -1,21 +1,23 @@
 # Xiangqi Coach
 
+Xiangqi Coach là tiện ích Chrome giúp bạn xem lại và phân tích các ván Cờ Tướng và Cờ Úp trên Ziga.
+
 Kho công khai này lưu các bản phát hành và chính sách quyền riêng tư của Xiangqi Coach.<br>
 Mã nguồn được lưu trong kho riêng tư.
 
 | Tài nguyên | Liên kết |
 | --- | --- |
-| Trang giới thiệu | [Xiangqi Coach](https://xiangqicoach.taict.dev/) |
-| Chính sách quyền riêng tư (Chrome Web Store) | [Markdown](https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md) |
-| Chính sách quyền riêng tư (Chrome Web Store) | [Bản web](https://xiangqicoach.taict.dev/privacy) |
+| Trang giới thiệu | [Xiangqi Coach](https://ziga.taict.dev/) |
+| Chính sách quyền riêng tư | [Markdown](https://github.com/taict-dev/xiangqi-coach-releases/blob/main/PRIVACY_POLICY.md) |
+| Chính sách quyền riêng tư | [Bản web](https://ziga.taict.dev/privacy) |
 | Bản Full v1.1.0 | [Tải ZIP](https://github.com/taict-dev/xiangqi-coach-releases/releases/download/1.1.0/ex-cotuong-ziga-v1.1.0.zip) |
 | Tất cả bản phát hành | [GitHub Releases](https://github.com/taict-dev/xiangqi-coach-releases/releases) |
 
-## Cài bản Full trên Chrome
+## Cài thủ công bản Full trên Chrome
 
-1. Tải tệp ZIP ở trên và giải nén.
+1. Tải tệp ZIP của bản Full v1.1.0 từ GitHub Releases theo liên kết ở trên và giải nén.
 2. Mở `chrome://extensions` và bật **Chế độ dành cho nhà phát triển** (Developer mode).
 3. Chọn **Tải tiện ích đã giải nén** (Load unpacked), rồi chọn thư mục chứa `manifest.json`.
 4. Tải lại trang chơi cờ và mở **Bảng bên** (Side Panel) của Xiangqi Coach.
 
-**Cả bản Fair-Play (Chrome Web Store) và bản Full (GitHub Releases) đều không tự đi quân.**
+**Cả bản Fair-Play và bản Full đều không tự đi quân.**
