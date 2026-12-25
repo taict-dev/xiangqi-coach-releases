@@ -56,6 +56,15 @@
   </script>
   <link rel="icon" href="./assets/icon128.png">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    .hero .practice-link {
+      color: inherit;
+      background: transparent;
+      border: 1px solid currentColor;
+      box-shadow: none;
+    }
+    .hero .practice-link:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -64,6 +73,7 @@
       <nav class="site-nav" aria-label="Chính">
         <a href="#tinh-nang">Tính năng</a>
         <a href="#giao-dien">Giao diện</a>
+        <a href="./practice.html">Luyện tập</a>
         <a href="#phien-ban">Phiên bản</a>
         <a href="#cai-dat">Cài đặt</a>
         <a href="./privacy.html">Riêng tư</a>
@@ -79,6 +89,7 @@
         <p>Xem lại từng nước đi, phân tích bằng Pikafish WASM ngay trên máy, luyện khai cuộc, 24 thế cờ tàn và hỏi AI Coach bằng khóa API riêng (BYOK).</p>
         <div class="actions">
           <a class="button" href="https://github.com/taict-dev/zigavn_cotuong_coach/releases/download/1.1.0/ex-cotuong-ziga-v1.1.0.zip">↓ Tải bản Full v1.1.0 (.zip)</a>
+          <a class="button practice-link" href="./practice.html">Luyện tập (Bàn cờ lớn)</a>
           <a href="https://github.com/taict-dev/zigavn_cotuong_coach/releases/latest">Xem trên GitHub Releases ↗</a>
         </div>
         <ul class="platforms" aria-label="Nền tảng hỗ trợ">

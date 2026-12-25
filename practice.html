@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện tập cờ tướng | Xiangqi Coach</title>
+  <meta name="description" content="Giải 24 thế cờ tàn và khám phá các biến khai cuộc trên bàn cờ tướng lớn, với gợi ý bằng tiếng Việt.">
+  <link rel="canonical" href="https://ziga.taict.dev/practice">
+  <link rel="icon" href="./assets/icon128.png">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .practice {
+      --accent-color: var(--red, var(--accent, #a53227));
+      --text: var(--ink, #302a24);
+      --subtle: var(--muted, #73685e);
+      --edge: var(--line, #e1dbcf);
+      --surface: var(--card, #fffefa);
+      --tint: color-mix(in srgb, var(--accent-color) 7%, var(--surface));
+      --green: #266649;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-block: clamp(20px, 3vw, 36px) 64px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .practice *, .practice *::before, .practice *::after { box-sizing: border-box; }
+    .practice [hidden] { display: none !important; }
+    .practice :is(h1, h2, h3, p, ul) { margin: 0; }
+    .practice h1 { font-size: clamp(27px, 3.3vw, 40px); letter-spacing: -.04em; line-height: 1.17; }
+    .practice h2 { font-size: clamp(19px, 2vw, 23px); line-height: 1.3; letter-spacing: -.02em; }
+    .practice h3 { font-size: 16px; letter-spacing: -.01em; }
+    .practice :is(button, select) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 0;
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .practice button:disabled { opacity: .42; cursor: default; }
+    .practice button:enabled:hover, .practice select:hover { border-color: var(--accent-color); color: var(--accent-color); }
+    .practice :is(button, select):focus-visible { outline: 3px solid #22837b; outline-offset: 2px; }
+    .practice select { width: 100%; font-weight: 500; text-overflow: ellipsis; padding-inline: 10px; }
+    .practice label { display: grid; gap: 6px; min-width: 0; font-size: 13px; font-weight: 650; color: var(--subtle); }
+    .practice .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .page-heading { margin-bottom: 26px; }
+    .switcher {
+      display: flex;
+      padding: 4px;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+    }
+    .practice .switcher button { flex: auto; padding-inline: 18px; border: 0; background: transparent; }
+    .practice .switcher button[aria-pressed=true], .practice button.primary {
+      color: white;
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+    .practice button.primary:hover { color: white; filter: brightness(.91); }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(0, 540px);
+      grid-template-rows: auto 1fr;
+      gap: 18px clamp(24px, 5vw, 64px);
+      align-items: start;
+    }
+    .workspace > * { min-width: 0; }
+    .practice .panel {
+      padding: 22px;
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px #4e341009;
+    }
+    .lesson-library { grid-row: 1 / 3; }
+    #score { font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+    #progress {
+      display: block;
+      width: 100%;
+      height: 7px;
+      border: none;
+      border-radius: 7px;
+      margin: 10px 0 20px;
+      background: var(--edge);
+      accent-color: var(--green);
+      overflow: hidden;
+    }
+    #progress::-webkit-progress-bar { background: var(--edge); }
+    #progress::-webkit-progress-value { background: var(--green); border-radius: 7px; }
+    #progress::-moz-progress-bar { background: var(--green); }
+    .filters { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+    #drill-list {
+      display: grid;
+      max-height: 586px;
+      overflow-y: auto;
+      scroll-padding-block: 5px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--edge) transparent;
+      margin: 18px -10px -10px;
+      padding: 5px;
+      gap: 3px;
+    }
+    #drill-list button {
+      justify-content: start;
+      gap: 13px;
+      padding: 12px 10px;
+      text-align: left;
+      border-color: transparent;
+    }
+    #drill-list button[aria-current=true], .practice .toggle:is([aria-pressed=true], [aria-expanded=true]), #pills button[aria-current=true] {
+      background: var(--tint);
+      color: var(--accent-color);
+      border-color: color-mix(in srgb, var(--accent-color) 35%, transparent);
+    }
+    #drill-list .number {
+      display: grid;
+      place-items: center;
+      width: 33px;
+      height: 33px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid var(--edge);
+      font-size: 13px;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+    #drill-list [aria-current=true] .number { color: white; background: var(--accent-color); border-color: transparent; }
+    #drill-list button .solved { background: #e1f2e6; color: var(--green); border-color: transparent; }
+    #drill-list .meta { display: block; margin-top: 4px; color: var(--subtle); font-size: 12px; font-weight: 500; }
+    .practice .compact-picker { display: none; }
+    .practice .empty { color: var(--subtle); margin-top: 16px; }
+    #opening-picker, #notes { display: grid; gap: 16px; }
+    #notes { grid-column: 1; grid-row: 2; }
+    #notes ul { padding-left: 19px; }
+    #notes li + li { margin-top: 7px; }
+    #notes li::marker { color: var(--accent-color); }
+    #pills { display: flex; flex-wrap: wrap; gap: 6px; max-height: 228px; overflow-y: auto; padding: 4px; margin: -4px; }
+    #pills button { min-height: 35px; font-size: 13px; padding: 6px 10px; }
+    #pills button:nth-child(odd) { color: var(--accent-color); }
+    .board-area { grid-column: 2; grid-row: 1 / 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    .board-area h2 { overflow-wrap: anywhere; }
+    #turn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: none;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    #turn::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #232b35; }
+    #turn.red::before { background: #b73220; }
+    #board {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      border-radius: 13px;
+      box-shadow: 0 3px 0 #ac733a, 0 12px 25px #68421c24;
+      font-family: system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    #board text { text-anchor: middle; }
+    #board .han { font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif; }
+    #targets rect { fill: transparent; outline: none; }
+    #targets rect[data-active] { cursor: pointer; }
+    #targets rect:focus-visible { stroke: #14534e; stroke-width: 1.5; }
+    #feedback {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border-left: 3px solid var(--edge);
+      border-radius: 4px 10px 10px 4px;
+    }
+    #feedback[data-kind=good] { background: #e6f3e9; color: #21543e; border-color: #458c64; }
+    #feedback[data-kind=warning], #storage-note { background: #fff1d7; color: #764011; border-color: #c27528; }
+    #feedback[data-kind=hint] { background: #e0f1eb; color: #155e59; border-color: #187a70; }
+    #storage-note { font-size: 13px; padding: 8px; margin-bottom: 10px; }
+    #idea { background: var(--tint); border-radius: 12px; padding: 13px 16px; font-size: 14px; }
+    #idea p + p { margin-top: 8px; }
+    .board-actions, .playback { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .board-actions button { flex: 1 0 auto; padding-inline: 10px; }
+    .board-actions #mark { flex-basis: 100%; }
+    #mark[aria-pressed=true] { background: #e6f3e9; color: var(--green); border-color: #b2d4c0; }
+    .practice .playback button { flex: 1; font-size: 18px; font-family: system-ui, sans-serif; }
+    #step-number { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .board-options { margin-top: 3px; padding-top: 14px; border-top: 1px solid var(--edge); }
+    .practice .board-options label { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .board-options select { color: var(--text); }
+    .practice #flip { flex: none; }
+    .site-nav a[aria-current=page] { text-decoration: underline; text-underline-offset: 5px; }
+    @media (max-width: 960px) {
+      .practice .panel { padding: 16px; }
+      .workspace { column-gap: 22px; }
+    }
+    @media (max-width: 820px) {
+      .practice { max-width: 540px; padding-top: 16px; }
+      .practice .page-heading { flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+      .switcher { width: 100%; }
+      .workspace { display: flex; flex-direction: column; gap: 16px; }
+      .workspace > * { width: 100%; }
+      .board-area { gap: 11px; }
+      #drill-list { display: none; }
+      .practice .compact-picker { display: grid; margin-top: 8px; }
+      #progress { height: 5px; margin: 6px 0 10px; }
+      #drill-library h2, #opening-picker h2 { font-size: 16px; }
+      #opening-picker { gap: 8px; }
+      .practice label { gap: 3px; }
+      .practice .panel { padding: 12px; border-radius: 14px; }
+      #notes { order: 3; }
+      #pills { max-height: none; }
+    }
+    @media (max-width: 480px) {
+      .practice .switcher button { padding-inline: 8px; }
+      .board-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .board-actions #mark { grid-column: 1 / -1; }
+      .practice .playback button { padding: 6px; }
+      .board-options label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .practice .board-options label { flex: 1; }
+      .practice .filters { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="./assets/icon128.png" width="38" height="38" alt="">Xiangqi Coach</a>
+      <nav class="site-nav" aria-label="Chính">
+        <a href="./index.html#tinh-nang">Tính năng</a>
+        <a href="./index.html#giao-dien">Giao diện</a>
+        <a href="./practice.html" aria-current="page">Luyện tập</a>
+        <a href="./index.html#phien-ban">Phiên bản</a>
+        <a href="./index.html#cai-dat">Cài đặt</a>
+        <a href="./privacy.html">Riêng tư</a>
+      </nav>
+      <a class="button" href="https://github.com/taict-dev/zigavn_cotuong_coach/releases/download/1.1.0/ex-cotuong-ziga-v1.1.0.zip">Tải Full v1.1.0</a>
+    </div>
+  </header>
+  <main class="container practice">
+    <div class="row page-heading">
+      <h1>Luyện tập cờ tướng</h1>
+      <div class="switcher" role="group" aria-label="Chế độ luyện tập">
+        <button id="endgames" aria-pressed="true">Tàn cuộc (24 thế)</button>
+        <button id="openings" aria-pressed="false">Khai cuộc</button>
+      </div>
+    </div>
+    <noscript>Hãy bật JavaScript để sử dụng bàn cờ và xem lời giải.</noscript>
+    <p id="load-error" role="alert" hidden></p>
+    <div class="workspace" id="workspace" hidden>
+      <aside id="drill-library" class="panel lesson-library" aria-label="Chọn thế cờ">
+        <div class="row">
+          <h2>Thế cờ đã thuộc</h2>
+          <span id="score"></span>
+        </div>
+        <progress id="progress" aria-label="Số thế cờ đã thuộc" value="0" max="24"></progress>
+        <p id="storage-note" hidden>Trình duyệt đang chặn lưu tiến độ. Kết quả chỉ được giữ khi trang này còn mở.</p>
+        <div class="filters">
+          <label>Chủ đề<select id="drill-category"></select></label>
+          <label>Độ khó<select id="difficulty"></select></label>
+        </div>
+        <label class="compact-picker">Thế cờ<select id="drill-picker"></select></label>
+        <div id="drill-list" role="group" aria-label="Danh sách thế cờ"></div>
+        <p id="empty" class="empty" role="status" hidden>Chưa có thế cờ phù hợp. Hãy đổi chủ đề hoặc độ khó.</p>
+      </aside>
+      <aside id="opening-picker" class="panel" aria-label="Chọn khai cuộc" hidden>
+        <h2>Thư viện khai cuộc</h2>
+        <label>Chủ đề<select id="opening-category"></select></label>
+        <label>Khai cuộc<select id="opening"></select></label>
+        <label>Biến thể<select id="variation"></select></label>
+      </aside>
+      <div class="board-area" id="play-area">
+        <div class="row">
+          <h2 id="title"></h2>
+          <span id="turn"></span>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" id="board" viewBox="0 -8 324 374" width="540" height="623" role="group" aria-label="Bàn cờ tướng">
+          <defs>
+            <linearGradient id="wood" x2=".9" y2="1">
+              <stop stop-color="#ffdf9f"/>
+              <stop offset=".47" stop-color="#f3c987"/>
+              <stop offset="1" stop-color="#e7b473"/>
+            </linearGradient>
+            <linearGradient id="ivory" x2=".2" y2="1">
+              <stop stop-color="#ffffee"/>
+              <stop offset=".55" stop-color="#fff2d0"/>
+              <stop offset="1" stop-color="#f2d398"/>
+            </linearGradient>
+            <pattern id="grain" width="324" height="41" patternUnits="userSpaceOnUse">
+              <path d="M0 2 Q79 8 168 3 T324 4 M0 9 Q79 13 168 8 T324 9 M0 19 C127 25 153 14 324 21 M0 35 Q163 26 324 32" fill="none" stroke="#96531e" stroke-width=".45" opacity=".09"/>
+            </pattern>
+            <marker id="arrowhead" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6">
+              <path d="M0 0 11 6 0 12 2 6Z" fill="#086b62"/>
+            </marker>
+          </defs>
+          <rect width="324" y="-8" height="374" fill="url(#wood)"/>
+          <rect width="324" y="-8" height="374" fill="url(#grain)"/>
+          <g id="lines" aria-hidden="true"></g>
+          <g id="pieces" aria-hidden="true"></g>
+          <g id="targets"></g>
+        </svg>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <div id="drill-actions" class="board-actions">
+          <button id="hint" class="primary">Gợi ý</button>
+          <button id="show-idea" class="toggle" aria-expanded="false" aria-controls="idea">Ý tưởng</button>
+          <button id="undo">Đi lại</button>
+          <button id="restart">Chơi lại</button>
+          <button id="mark" aria-pressed="false">Đánh dấu đã thuộc</button>
+        </div>
+        <div id="idea" hidden></div>
+        <div id="playback" class="playback" role="group" aria-label="Xem từng nước đi" hidden>
+          <button id="first" aria-label="Về đầu" title="Về đầu">⏮</button>
+          <button id="back" aria-label="Nước trước" title="Nước trước">◀</button>
+          <span id="step-number"></span>
+          <button id="forward" class="primary" aria-label="Nước tiếp theo" title="Nước tiếp theo">▶</button>
+          <button id="last" aria-label="Tới cuối" title="Tới cuối">⏭</button>
+        </div>
+        <div class="row board-options">
+          <label><span>Tên quân</span>
+            <select id="labels">
+              <option value="vi">Tiếng Việt</option>
+              <option value="han">Chữ Hán</option>
+              <option value="icons">Biểu tượng</option>
+            </select>
+          </label>
+          <button id="flip" aria-pressed="false" class="toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6m6 5a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/>
+            </svg>
+            Xoay bàn
+          </button>
+        </div>
+      </div>
+      <aside id="notes" class="panel" aria-label="Phân tích khai cuộc" hidden>
+        <h3>Trình tự nước đi</h3>
+        <div id="pills" role="group" aria-label="Chọn nước đi"></div>
+        <p id="description"></p>
+        <h3 id="ideas-heading">Ý tưởng chính</h3>
+        <ul id="ideas"></ul>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong>Xiangqi Coach v1.1.0</strong>
+      <a href="https://github.com/taict-dev/zigavn_cotuong_coach/releases/latest">GitHub Releases</a>
+      <a href="./privacy.html">Quyền riêng tư (Web)</a>
+      <a href="https://github.com/taict-dev/zigavn_cotuong_coach/blob/main/PRIVACY_POLICY.md">Quyền riêng tư (Markdown)</a>
+    </div>
+  </footer>
+  <script src="./assets/practice-data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      if (typeof PRACTICE_DATA === 'undefined') {
+        $('load-error').textContent = 'Không tải được dữ liệu luyện tập. Hãy tải lại trang.';
+        $('load-error').hidden = false;
+        return;
+      }
+      const {
+        ENDGAME_DRILLS: drills, ENDGAME_CATEGORY_LABELS_VI: drillCategories,
+        ENDGAME_DIFFICULTY_LABELS_VI: levelLabels, OPENING_LIBRARY: openings,
+        OPENING_CATEGORY_LABELS_VI: openingCategories, buildOpeningLineSteps,
+        INITIAL_FEN, parseFen, generateLegalMoves, applyUciMove, formatMoveVi, isInCheck
+      } = PRACTICE_DATA;
+      const difficulties = { ...levelLabels, easy: 'Dễ', medium: 'Trung bình', hard: 'Khó' };
+      const redTurn = INITIAL_FEN.split(/\s+/)[1] || 'w';
+      const files = 'abcdefghi';
+      const names = { k: 'Tướng', a: 'Sĩ', b: 'Tượng', e: 'Tượng', r: 'Xe', n: 'Mã', h: 'Mã', c: 'Pháo', p: 'Tốt' };
+      const han = {
+        K: '帥', A: '仕', B: '相', E: '相', R: '俥', N: '傌', H: '傌', C: '炮', P: '兵',
+        k: '將', a: '士', b: '象', e: '象', r: '車', n: '馬', h: '馬', c: '砲', p: '卒'
+      };
+      const icons = {
+        k: 'M-8-5 -4 0 0-8 4 0 8-5 6 5H-6Z M-6 8H6',
+        a: 'M0-9 8-6 7 1Q6 6 0 9Q-6 6-7 1L-8-6Z M0-5V5M-4-1H4',
+        b: 'M-4-5Q0-10 4-5Q11-9 9 1L5 4 3 1V6Q3 10-2 8L-3 6 M-4-5Q-11-9-9 1L-5 4-3 1V4 M-3-2H-2M2-2H3',
+        r: 'M-8-8H-4V-5H-2V-8H2V-5H4V-8H8V-2L5 0 6 5H-6L-5 0-8-2Z M-8 8H8 M-5 0H5',
+        n: 'M-7 8Q-7 3-2-1L-7 1-9-2-4-7-4-10 0-7Q8-7 7 8Z M-4-4H-3M-7 5H7',
+        c: 'M-7 1-9-3 6-9 8-5 0-1 M-5 0A4 4 0 1 0-4.9 0Z M-1 4 8 7 M-5 4H-4.9',
+        p: 'M-4-4A4 4 0 1 0 4-4 4 4 0 1 0-4-4 M-3 0-5 5H5L3 0 M-7 8H7'
+      };
+
+      function element(tag, label, className) {
+        const node = document.createElement(tag);
+        if (label != null) node.textContent = label;
+        if (className) node.className = className;
+        return node;
+      }
+
+      function svg(parent, tag, attrs, label) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+        if (label != null) node.textContent = label;
+        parent.append(node);
+        return node;
+      }
+
+      function moveCode(move) {
+        const value = move?.uci ?? move?.moveUci ?? move?.uciMove ?? move?.move ?? move;
+        if (typeof value === 'string') return value.toLowerCase().match(/[a-i]\d[a-i]\d/)?.[0] || '';
+        if (typeof move?.from === 'string' && typeof move.to === 'string') return moveCode(move.from + move.to);
+        const x = move?.from?.x ?? move?.from?.col ?? move?.from?.c ?? move?.fromX ?? move?.fromCol ?? move?.fx ?? move?.fc;
+        const y = move?.from?.y ?? move?.from?.row ?? move?.from?.r ?? move?.fromY ?? move?.fromRow ?? move?.fy ?? move?.fr;
+        const tx = move?.to?.x ?? move?.to?.col ?? move?.to?.c ?? move?.toX ?? move?.toCol ?? move?.tx ?? move?.tc;
+        const ty = move?.to?.y ?? move?.to?.row ?? move?.to?.r ?? move?.toY ?? move?.toRow ?? move?.ty ?? move?.tr;
+        return [x, y, tx, ty].every(Number.isInteger) ? files[x] + (9 - y) + files[tx] + (9 - ty) : '';
+      }
+
+      function moveLine(source) {
+        if (typeof source === 'string') return source.toLowerCase().match(/[a-i]\d[a-i]\d/g) || [];
+        if (source instanceof Set) source = [...source];
+        return Array.isArray(source) ? source.map(moveCode).filter(Boolean) : [];
+      }
+
+      function position(fen) {
+        const parsed = parseFen(fen);
+        const [placement, turn] = fen.split(/\s+/);
+        const rows = placement.split('/').map(row => row.replace(/\d/g, n => '.'.repeat(Number(n))));
+        const grid = parsed.grid ?? parsed.board ?? parsed;
+        const side = parsed.side ?? parsed.sideToMove ?? parsed.turn ?? turn;
+        const red = turn !== 'b' && turn !== 'black';
+        const check = isInCheck(grid, side);
+        return { fen, rows, grid, side, red, check, parsed };
+      }
+
+      function pieceAt(pos, square) {
+        const char = pos.rows[9 - Number(square[1])][files.indexOf(square[0])];
+        return char === '.' ? '' : char;
+      }
+
+      function afterMove(pos, move) {
+        const piece = pieceAt(pos, move);
+        if (!piece || (piece === piece.toUpperCase()) !== pos.red) return null;
+        const [from, rank, to, target] = move;
+        const fields = pos.fen.split(/\s+/);
+        fields[1] = pos.red ? 'b' : redTurn;
+        let result;
+        try {
+          result = applyUciMove(pos.fen, move);
+        } catch {
+          // Khi không có FEN trả về, chỉ dựng lại vị trí từ nước hợp lệ hoặc nước trong bài.
+        }
+        const fen = typeof result === 'string' ? result : result?.fen ?? result?.fenAfter ?? result?.nextFen ?? result?.newFen;
+        if (typeof fen === 'string' && fen.includes('/') && fen !== pos.fen) {
+          fields[0] = fen.split(/\s+/)[0];
+        } else {
+          const rows = pos.rows.map(row => [...row]);
+          rows[9 - rank][files.indexOf(from)] = '.';
+          rows[9 - target][files.indexOf(to)] = piece;
+          fields[0] = rows.map(row => row.join('').replace(/\.+/g, gap => gap.length)).join('/');
+        }
+        return position(fields.join(' '));
+      }
+
+      function legalMoves(pos) {
+        if (pos.legal) return pos.legal;
+        const inputs = generateLegalMoves.length === 1
+          ? [[pos.fen], [pos.grid, pos.side], [pos.parsed]]
+          : [[pos.grid, pos.side], [pos.fen], [pos.parsed]];
+        for (const args of inputs) {
+          let result;
+          try {
+            result = generateLegalMoves(...args);
+          } catch { continue; }
+          const legal = moveLine(result?.moves ?? result);
+          if (legal.includes(line[ply])) {
+            pos.legal = legal;
+            return legal;
+          }
+        }
+        feedback('Không đọc được các nước đi của thế cờ này. Hãy chọn bài khác.', 'warning');
+        return [];
+      }
+
+      function notation(pos, move) {
+        for (const args of [[pos.fen, move], [pos.grid, move, pos.side], [pos.grid, pos.side, move], [move, pos.fen], [move, pos.grid, pos.side]]) {
+          try {
+            const text = formatMoveVi(...args);
+            if (typeof text === 'string' && text.trim() && !/([a-i]\d[a-i]\d|undefined|NaN|\/)/i.test(text)) return text;
+          } catch { continue; }
+        }
+        const kind = pieceAt(pos, move).toLowerCase();
+        const file = c => pos.red ? 9 - files.indexOf(c) : files.indexOf(c) + 1;
+        const advance = (move[3] - move[1]) * (pos.red ? 1 : -1);
+        const action = advance === 0 ? 'bình' : advance > 0 ? 'tấn' : 'thoái';
+        const distance = move[0] === move[2] ? Math.abs(advance) : file(move[2]);
+        return [names[kind], file(move[0]), action, distance].join(' ');
+      }
+
+      let exploring = false;
+      let flipped = false;
+      let drill = null;
+      let line = [];
+      let positions = [];
+      let ply = 0;
+      let deviation = null;
+      let selected = '';
+      let hint = false;
+      let replyTimer = 0;
+
+      const squares = Array.from({ length: 90 }, (_, i) => files[i % 9] + (9 - Math.floor(i / 9)));
+
+      function point(square) {
+        const col = files.indexOf(square[0]);
+        const row = 9 - Number(square[1]);
+        return [22 + 35 * (flipped ? 8 - col : col), 21.5 + 35 * (flipped ? 9 - row : row)];
+      }
+
+      function drawGrid() {
+        const lines = $('lines');
+        const grid = svg(lines, 'g', { fill: 'none', stroke: '#794b29', 'stroke-width': .72 });
+        svg(grid, 'rect', { x: 19, y: 18.5, width: 286, height: 321, 'stroke-width': 1.1 });
+        for (let i = 0; i < 10; i++) {
+          const y = 21.5 + 35 * i;
+          svg(grid, 'path', { d: 'M22 ' + y + 'h280' });
+        }
+        const labels = svg(lines, 'g', { fill: '#633b1d', 'font-weight': 650, 'font-size': 11 });
+        for (let i = 0; i < 9; i++) {
+          const x = 22 + 35 * i;
+          svg(grid, 'path', { d: 'M' + x + ' 21.5' + (i === 0 || i === 8 ? 'v315' : 'v140m0 35v140') });
+          svg(labels, 'text', { x, y: 2.6 }, i + 1);
+          svg(labels, 'text', { x, y: 363.3 }, 9 - i);
+        }
+        for (const y of [21.5, 266.5]) {
+          svg(grid, 'path', { d: 'M127 ' + y + 'l70 70m-70 0 70-70' });
+        }
+        for (const row of [2, 3, 6, 7]) {
+          for (const col of row === 2 || row === 7 ? [1, 7] : [0, 2, 4, 6, 8]) {
+            const x = 22 + col * 35;
+            const y = 21.5 + row * 35;
+            for (const side of [-1, 1]) {
+              if (col + side < 0 || col + side > 8) continue;
+              svg(grid, 'path', { transform: 'translate(' + x + ' ' + y + ') scale(' + side + ' 1)', d: 'M3-7v4h4M3 7V3h4' });
+            }
+          }
+        }
+        const river = svg(lines, 'g', { fill: '#895427', 'font-family': 'Georgia, serif', 'font-weight': 600, 'font-size': 12, 'letter-spacing': 2 });
+        svg(river, 'text', { x: 92, y: 183 }, 'SỞ HÀ');
+        svg(river, 'text', { x: 232, y: 183 }, 'HÁN GIỚI');
+      }
+
+      function drawPiece(group, code) {
+        const kind = code.toLowerCase();
+        const color = code === kind ? '#1f2930' : '#ac2218';
+        svg(group, 'circle', { cy: 1.35, r: 15, fill: '#663514', opacity: .55 });
+        svg(group, 'circle', { r: 15, fill: 'url(#ivory)', stroke: '#975d2f', 'stroke-width': .65 });
+        svg(group, 'circle', { r: 13.3, fill: 'none', stroke: color, 'stroke-width': .8 });
+        const mode = $('labels').value;
+        if (mode === 'icons') {
+          const icon = icons[kind] || (kind === 'e' ? icons.b : icons.n);
+          svg(group, 'path', { d: icon, stroke: color, fill: 'none', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        } else if (mode === 'han') {
+          svg(group, 'text', { class: 'han', fill: color, y: 6, 'font-size': 18, 'font-weight': 700 }, han[code]);
+        } else {
+          const name = names[kind];
+          const size = name.length > 4 ? 8.8 : name.length === 4 ? 9.5 : 10.8;
+          const attrs = { fill: color, y: 3.1, 'font-weight': 750, 'font-size': size };
+          if (name.length > 3) Object.assign(attrs, { textLength: 24, lengthAdjust: 'spacingAndGlyphs' });
+          svg(group, 'text', attrs, name);
+        }
+      }
+
+      function drawArrow(move) {
+        const [x, y] = point(move);
+        const [tx, ty] = point(move.slice(2));
+        const distance = Math.hypot(tx - x, ty - y);
+        const dx = (tx - x) / distance;
+        const dy = (ty - y) / distance;
+        const arrow = { x1: x + dx * 12, y1: y + dy * 12, x2: tx - dx * 7, y2: ty - dy * 7, 'stroke-linecap': 'round' };
+        svg($('pieces'), 'line', { ...arrow, stroke: '#fffbe8', 'stroke-width': 5, opacity: .78 });
+        svg($('pieces'), 'line', { ...arrow, stroke: '#086b62', 'stroke-width': 3, 'marker-end': 'url(#arrowhead)' });
+      }
+
+      function canMove() {
+        return !exploring && !replyTimer && !deviation && ply < line.length;
+      }
+
+      function createTargets() {
+        const targets = $('targets');
+        squares.forEach((square, i) => {
+          const target = svg(targets, 'rect', { width: 35, height: 35, rx: 4, role: 'button', tabindex: -1 });
+          target.addEventListener('click', () => chooseSquare(square));
+          target.addEventListener('keydown', event => {
+            if (!canMove()) return;
+            const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[event.key];
+            if (delta) {
+              event.preventDefault();
+              const next = i + (flipped ? -delta : delta);
+              if (Math.abs(delta) === 1 && Math.floor(i / 9) !== Math.floor(next / 9)) return;
+              targets.children[next]?.focus();
+            } else if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              chooseSquare(square);
+            } else if (event.key === 'Escape') {
+              selected = '';
+              drawBoard();
+            }
+          });
+        });
+      }
+
+      function drawBoard() {
+        const pos = deviation?.position ?? positions[ply];
+        const last = deviation?.move ?? line[ply - 1];
+        const moves = canMove() ? legalMoves(pos) : [];
+        const layer = $('pieces');
+        layer.replaceChildren();
+        $('turn').textContent = (pos.red ? 'Lượt Đỏ' : 'Lượt Đen') + (pos.check ? ' · Bị chiếu' : '');
+        $('turn').classList.toggle('red', pos.red);
+        $('targets').setAttribute('aria-hidden', String(!canMove()));
+        const tabStop = selected || moves[0]?.slice(0, 2);
+        squares.forEach((square, i) => {
+          const [x, y] = point(square);
+          const code = pieceAt(pos, square);
+          const source = moves.some(move => move.startsWith(square));
+          const destination = selected && moves.includes(selected + square);
+          const target = $('targets').children[i];
+          target.setAttribute('x', x - 17.5);
+          target.setAttribute('y', y - 17.5);
+          target.setAttribute('tabindex', canMove() && square === tabStop ? 0 : -1);
+          target.toggleAttribute('data-active', Boolean(source || destination));
+          const label = code ? names[code.toLowerCase()] + (code === code.toLowerCase() ? ' đen' : ' đỏ') : 'Ô trống';
+          target.setAttribute('aria-label', label + ' ' + square + (destination ? ', có thể đi' : ''));
+          target.setAttribute('aria-pressed', String(square === selected));
+          const from = last?.slice(0, 2) === square;
+          const to = last?.slice(2) === square;
+          if (!code && !from && !destination) return;
+          const group = svg(layer, 'g', { transform: 'translate(' + x + ' ' + y + ')' });
+          if (from || to) {
+            svg(group, 'rect', { x: -16.5, y: -16.5, width: 33, height: 33, rx: 6, fill: '#ffe850', 'fill-opacity': .62, stroke: '#9a5a14', 'stroke-width': 1.3 });
+            if (from) svg(group, 'circle', { r: 5, fill: 'none', stroke: '#905322', 'stroke-width': 1.5 });
+          }
+          if (code) drawPiece(group, code);
+          if (pos.check && code === (pos.red ? 'K' : 'k')) {
+            svg(group, 'circle', { r: 16.5, stroke: '#d52017', 'stroke-width': 2.3, fill: 'none', opacity: .83 });
+          }
+          if (square === selected || (destination && code)) {
+            svg(group, 'circle', { r: 16.4, stroke: '#006d64', 'stroke-width': 2.4, fill: 'none', 'stroke-dasharray': destination ? '6 3' : 'none' });
+          } else if (destination) {
+            svg(group, 'circle', { r: 4.6, fill: '#006d64', stroke: '#fff2d3', 'stroke-width': 1 });
+          }
+        });
+        if ((exploring || hint) && line[ply]) drawArrow(line[ply]);
+      }
+
+      function feedback(message, kind = '') {
+        $('feedback').textContent = message;
+        $('feedback').dataset.kind = kind;
+      }
+
+      function chooseSquare(square) {
+        if (!canMove()) return;
+        const moves = legalMoves(positions[ply]);
+        if (selected && moves.includes(selected + square)) {
+          playMove(selected + square);
+          return;
+        }
+        selected = selected !== square && moves.some(move => move.startsWith(square)) ? square : '';
+        drawBoard();
+      }
+
+      const progressKey = 'xiangqi-coach.practice.solved.v1';
+      const drillId = item => String(item.id ?? item.fen ?? drills.indexOf(item));
+      const numberOf = item => String(drills.indexOf(item) + 1).padStart(2, '0');
+      const titleOf = item => item.titleVi || item.nameVi || item.labelVi || item.title || item.name;
+      const categoryOf = item => item.category ?? item.categoryId;
+      const titleFor = item => titleOf(item) || 'Thế cờ ' + numberOf(item);
+      const solved = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
+        if (Array.isArray(saved)) saved.forEach(id => solved.add(String(id)));
+      } catch {
+        $('storage-note').hidden = false;
+      }
+
+      function fillSelect(id, entries, current) {
+        const select = $(id);
+        select.replaceChildren(...entries.map(([value, label]) => {
+          const option = element('option', label);
+          option.value = value;
+          option.selected = value === current;
+          return option;
+        }));
+        select.disabled = entries.length < 2;
+      }
+
+      function categoryOptions(id, items, labels) {
+        const categories = [...new Set(items.map(categoryOf))].filter(Boolean);
+        fillSelect(id, [['', 'Tất cả'], ...categories.map(key => [key, labels[key] || key])]);
+      }
+
+      function updateProgress() {
+        const count = drills.filter(item => solved.has(drillId(item))).length;
+        $('score').textContent = count + ' / ' + drills.length;
+        $('progress').max = drills.length;
+        $('progress').value = count;
+        for (const button of $('drill-list').children) {
+          const item = drills[button.value];
+          const done = solved.has(drillId(item));
+          const active = item === drill;
+          button.setAttribute('aria-current', String(active));
+          button.firstChild.classList.toggle('solved', done);
+          button.firstChild.textContent = done ? '✓' : numberOf(item);
+          button.firstChild.setAttribute('aria-label', done ? 'Đã thuộc' : numberOf(item));
+          const option = $('drill-picker').options[button.dataset.index];
+          option.textContent = (done ? '✓ ' : '') + numberOf(item) + ' · ' + titleFor(item);
+          if (active) $('drill-picker').value = button.value;
+        }
+        const completed = drill && solved.has(drillId(drill));
+        $('mark').setAttribute('aria-pressed', String(Boolean(completed)));
+        $('mark').textContent = completed ? '✓ Đã thuộc · Bỏ đánh dấu' : 'Đánh dấu đã thuộc';
+      }
+
+      function setSolved(done) {
+        const id = drillId(drill);
+        if (done) solved.add(id);
+        else solved.delete(id);
+        try {
+          localStorage.setItem(progressKey, JSON.stringify([...solved]));
+          $('storage-note').hidden = true;
+        } catch {
+          $('storage-note').hidden = false;
+        }
+        updateProgress();
+      }
+
+      function filterDrills() {
+        const category = $('drill-category').value;
+        const level = $('difficulty').value;
+        const matches = drills.filter(item => (!category || categoryOf(item) === category) && (!level || item.difficulty === level));
+        fillSelect('drill-picker', matches.map(item => [drills.indexOf(item), titleFor(item)]));
+        $('drill-list').replaceChildren(...matches.map((item, index) => {
+          const button = element('button');
+          button.value = drills.indexOf(item);
+          button.dataset.index = index;
+          const detail = element('span', titleFor(item));
+          const info = [drillCategories[categoryOf(item)], difficulties[item.difficulty]].filter(Boolean);
+          detail.append(element('span', info.join(' · '), 'meta'));
+          button.append(element('span', '', 'number'), detail);
+          button.addEventListener('click', () => selectDrill(item));
+          return button;
+        }));
+        const next = matches.includes(drill) ? drill : matches[0];
+        $('empty').hidden = Boolean(next);
+        $('play-area').hidden = !next;
+        $('drill-picker').parentElement.hidden = !next;
+        if (next !== drill || !next) selectDrill(next);
+        else updateProgress();
+        const active = $('drill-list').querySelector('[aria-current=true]');
+        if (active) $('drill-list').scrollTop = active.offsetTop - $('drill-list').offsetTop - 6;
+      }
+
+      function resetTurn() {
+        clearTimeout(replyTimer);
+        replyTimer = 0;
+        selected = '';
+        deviation = null;
+        hint = false;
+      }
+
+      function showIdea(visible) {
+        $('idea').hidden = !visible;
+        $('show-idea').setAttribute('aria-expanded', String(visible));
+      }
+
+      function selectDrill(item) {
+        resetTurn();
+        drill = item;
+        updateProgress();
+        if (!item) return;
+        $('title').textContent = titleFor(item);
+        line = moveLine(item.solutionLine);
+        positions = [position(item.fen ?? item.startFen ?? item.initialFen)];
+        ply = 0;
+        showIdea(false);
+        const ideas = [...new Set([item.hintVi, item.keyIdeaVi].filter(Boolean))];
+        $('idea').replaceChildren(...ideas.map(text => element('p', text)));
+        $('show-idea').disabled = !ideas.length;
+        if (line.length) feedback(item.goalVi || item.objectiveVi || 'Chọn một quân rồi chọn điểm đến trên bàn cờ.');
+        else feedback('Thế cờ này chưa có lời giải. Hãy chọn bài khác.', 'warning');
+        renderDrill();
+      }
+
+      function renderDrill() {
+        $('undo').disabled = !ply && !deviation;
+        $('hint').disabled = Boolean(replyTimer) || ply === line.length;
+        drawBoard();
+      }
+
+      function finishTurn() {
+        if (ply === line.length) {
+          setSolved(true);
+          feedback('Chính xác! Bạn đã giải xong thế cờ này.', 'good');
+        } else {
+          feedback('Chính xác! Đến lượt bạn đi tiếp.', 'good');
+        }
+        renderDrill();
+      }
+
+      function playMove(move) {
+        const next = afterMove(positions[ply], move);
+        if (!next) {
+          feedback('Không thể đi quân từ vị trí này. Hãy chọn lại quân.', 'warning');
+          return;
+        }
+        selected = '';
+        hint = false;
+        if (move !== line[ply]) {
+          deviation = { move, position: next };
+          feedback('Chưa đúng ý đồ bài này — bấm Đi lại hoặc xem Ý tưởng/Gợi ý.', 'warning');
+          renderDrill();
+          return;
+        }
+        positions[++ply] = next;
+        if (ply === line.length || next.red === positions[0].red) {
+          finishTurn();
+          return;
+        }
+        feedback('Chính xác! Đối thủ đang đáp lại…', 'good');
+        replyTimer = setTimeout(() => {
+          replyTimer = 0;
+          const reply = afterMove(positions[ply], line[ply]);
+          if (!reply) {
+            undoMove();
+            feedback('Không thể đọc nước đáp của bài này. Hãy chọn bài khác.', 'warning');
+            return;
+          }
+          positions[++ply] = reply;
+          finishTurn();
+        }, 350);
+        renderDrill();
+      }
+
+      function undoMove() {
+        if (!deviation) ply = Math.max(0, ply - (ply % 2 ? 1 : 2));
+        resetTurn();
+        feedback('Hãy thử lại từ vị trí này.');
+        renderDrill();
+      }
+
+      function showHint() {
+        resetTurn();
+        hint = true;
+        feedback('Gợi ý · ' + notation(positions[ply], line[ply]), 'hint');
+        renderDrill();
+      }
+
+      function filterOpenings() {
+        const category = $('opening-category').value;
+        const matches = openings.filter(item => !category || categoryOf(item) === category);
+        const selectedIndex = Number($('opening').value);
+        fillSelect('opening', matches.map(item => [openings.indexOf(item), titleOf(item)]), selectedIndex);
+        selectOpening();
+      }
+
+      let variations = [];
+      function selectOpening() {
+        const opening = openings[$('opening').value];
+        const branches = opening.variations ?? opening.lines ?? [];
+        variations = [...branches];
+        if (opening.mainLine || opening.moves || opening.line || !variations.length) variations.unshift(opening);
+        fillSelect('variation', variations.map((item, i) => [i, item === opening ? 'Biến chính' : titleOf(item) || 'Biến ' + (i + 1)]));
+        selectVariation();
+      }
+
+      function openingMoves(opening, variation) {
+        const source = variation.mainLine?.moves ?? variation.mainLine ?? variation.moves ?? variation.line ?? variation.movesUci ?? variation.uciMoves ?? variation;
+        const direct = moveLine(source);
+        const inputs = [[source], [variation], [opening, variation], [opening, variation.id]];
+        for (const args of inputs) {
+          let result;
+          try {
+            result = buildOpeningLineSteps(...args);
+          } catch { continue; }
+          const moves = moveLine(result?.steps ?? result);
+          if (moves.length && (!direct.length || moves.join(' ').includes(direct.join(' ')))) return moves;
+        }
+        return direct;
+      }
+
+      function selectVariation() {
+        const opening = openings[$('opening').value];
+        const variation = variations[$('variation').value];
+        $('title').textContent = titleOf(opening);
+        $('description').textContent = [...new Set([opening.descriptionVi, variation.descriptionVi].filter(Boolean))].join(' ');
+        const ideas = [...new Set([opening.keyIdeasVi, variation.keyIdeasVi].flat().filter(Boolean))];
+        $('ideas-heading').hidden = $('ideas').hidden = !ideas.length;
+        $('ideas').replaceChildren(...ideas.map(idea => element('li', idea)));
+        line = openingMoves(opening, variation);
+        positions = [position(variation.startFen || opening.startFen || INITIAL_FEN)];
+        for (const move of line) {
+          const next = afterMove(positions[positions.length - 1], move);
+          if (!next) {
+            line = [];
+            break;
+          }
+          positions.push(next);
+        }
+        const pills = line.map((move, i) => {
+          const before = positions[i];
+          const label = notation(before, move);
+          const button = element('button', (Math.floor(i / 2) + 1) + (before.red ? '. ' : '… ') + label);
+          button.setAttribute('aria-label', 'Nước ' + (i + 1) + ', ' + (before.red ? 'Đỏ ' : 'Đen ') + label);
+          button.addEventListener('click', () => seek(i + 1));
+          return button;
+        });
+        $('pills').replaceChildren(...pills);
+        $('pills').scrollTop = 0;
+        seek(0);
+      }
+
+      function seek(index) {
+        ply = Math.max(0, Math.min(index, line.length));
+        $('step-number').textContent = ply + ' / ' + line.length;
+        $('first').disabled = $('back').disabled = ply === 0;
+        $('last').disabled = $('forward').disabled = ply === line.length;
+        const pills = $('pills');
+        Array.from(pills.children).forEach((button, i) => button.setAttribute('aria-current', String(i + 1 === ply)));
+        const active = pills.children[ply - 1];
+        if (active) {
+          const offset = active.getBoundingClientRect().top - pills.getBoundingClientRect().top;
+          if (offset < 0 || offset + active.offsetHeight > pills.clientHeight) pills.scrollTop += offset - pills.clientHeight / 2;
+        } else {
+          pills.scrollTop = 0;
+        }
+        if (line[ply]) feedback('Nước tiếp theo · ' + notation(positions[ply], line[ply]), 'hint');
+        else if (line.length) feedback('Đã xem hết biến khai cuộc này.', 'good');
+        else feedback('Chưa có nước đi cho biến này. Hãy chọn một biến khác.', 'warning');
+        drawBoard();
+      }
+
+      function switchMode(openingMode) {
+        if (exploring === openingMode) return;
+        resetTurn();
+        showIdea(false);
+        exploring = openingMode;
+        $('openings').setAttribute('aria-pressed', String(exploring));
+        $('endgames').setAttribute('aria-pressed', String(!exploring));
+        $('drill-library').hidden = $('drill-actions').hidden = exploring;
+        $('opening-picker').hidden = $('notes').hidden = $('playback').hidden = !exploring;
+        $('play-area').hidden = false;
+        if (exploring) {
+          filterOpenings();
+        } else {
+          $('play-area').hidden = !drill;
+          selectDrill(drill);
+        }
+      }
+
+      $('endgames').addEventListener('click', () => switchMode(false));
+      $('openings').addEventListener('click', () => switchMode(true));
+      $('drill-category').addEventListener('change', filterDrills);
+      $('difficulty').addEventListener('change', filterDrills);
+      $('drill-picker').addEventListener('change', () => selectDrill(drills[$('drill-picker').value]));
+      $('hint').addEventListener('click', showHint);
+      $('show-idea').addEventListener('click', () => showIdea($('idea').hidden));
+      $('undo').addEventListener('click', undoMove);
+      $('restart').addEventListener('click', () => selectDrill(drill));
+      $('mark').addEventListener('click', () => setSolved(!solved.has(drillId(drill))));
+      $('opening-category').addEventListener('change', filterOpenings);
+      $('opening').addEventListener('change', selectOpening);
+      $('variation').addEventListener('change', selectVariation);
+      $('first').addEventListener('click', () => seek(0));
+      $('back').addEventListener('click', () => seek(ply - 1));
+      $('forward').addEventListener('click', () => seek(ply + 1));
+      $('last').addEventListener('click', () => seek(line.length));
+      $('labels').addEventListener('change', drawBoard);
+      $('flip').addEventListener('click', () => {
+        flipped = !flipped;
+        $('flip').setAttribute('aria-pressed', String(flipped));
+        drawBoard();
+      });
+
+      drawGrid();
+      createTargets();
+      categoryOptions('drill-category', drills, drillCategories);
+      categoryOptions('opening-category', openings, openingCategories);
+      const levels = Object.entries(difficulties).filter(([key]) => drills.some(item => item.difficulty === key));
+      fillSelect('difficulty', [['', 'Tất cả'], ...levels]);
+      $('workspace').hidden = false;
+      filterDrills();
+    })();
+  </script>
+</body>
+</html>
