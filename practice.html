@@ -435,12 +435,13 @@
       }
 
       function position(fen) {
-        const parsed = parseFen(fen);
-        const [placement, turn] = fen.split(/\s+/);
+        const result = parseFen(fen);
+        if (!result.ok) throw new Error(result.error);
+        const parsed = result.data;
+        const { grid, turn: side } = parsed;
+        const [placement] = fen.trim().split(/\s+/);
         const rows = placement.split('/').map(row => row.replace(/\d/g, n => '.'.repeat(Number(n))));
-        const grid = parsed.grid ?? parsed.board ?? parsed;
-        const side = parsed.side ?? parsed.sideToMove ?? parsed.turn ?? turn;
-        const red = turn !== 'b' && turn !== 'black';
+        const red = side === 'red';
         const check = isInCheck(grid, side);
         return { fen, rows, grid, side, red, check, parsed };
       }
